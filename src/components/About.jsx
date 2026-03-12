@@ -117,7 +117,7 @@ const About = () => {
 
                 <div style={styles.content}>
                     <p style={styles.bio}>
-                        I’m Nilesh, a <span style={styles.highlight}>Product Designer</span> based in India. I specialize in untangling complex problems and turning them into simple, beautiful, and intuitive interface designs. With a background in graphic design, I bring a unique visual sensitivity to my UX work.
+                        I'm a <span style={styles.highlight}>Senior UI/UX Designer</span> specializing in complex enterprise platforms, with experience designing governance, compliance, and analytics products such as Model Risk Management and AML systems. I focus on simplifying complex workflows into intuitive, scalable interfaces that improve efficiency and decision-making.
                     </p>
 
                     <div style={styles.skillsGrid}>

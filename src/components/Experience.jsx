@@ -14,10 +14,10 @@ const Experience = () => {
             )
         },
         {
-            role: 'Freelance Product designer',
-            company: 'Cumberlandlabs, Expand.network',
-            period: 'JAN 2024 - AUG 2024',
-            description: "In my role as a Product Designer at Cumberland Labs, I worked with incubated Web3 companies such as Expand.Network and Integraate Innovations. My responsibilities included end-to-end product design for features like Swap, Bridge, Add/Remove Liquidity, and Wallet, along with managing the design system.",
+            role: 'UIUX Designer',
+            company: 'STAGE OTT',
+            period: 'DEC 2022 - AUG 2023',
+            description: "There I worked on a regional dialect OTT platform and was mainly engaged in activities related to conversion rate optimisation, user feedback and making user friendly interfaces for users.",
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -26,10 +26,10 @@ const Experience = () => {
             )
         },
         {
-            role: 'UI/UX Designer',
+            role: 'Associate UX Analyst',
             company: 'Mudrex',
-            period: 'OCT 2021 - DEC 2023',
-            description: "At Mudrex, I started my journey as a Graphic Designer and later transitioned into a UI/UX Design role. During my first year, I focused on creating marketing posters and banners, as well as animated ads for social media one of which was featured on Hotstar. I also designed illustrations and visual assets for web and mobile applications.\nAs a UI/UX Designer, my role involved designing product marketing pages for various offerings such as Coin Sets, Vault, and Trading Coins.",
+            period: 'OCT 2021 - DEC 2022',
+            description: "I worked on various mobile and desktop application",
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>

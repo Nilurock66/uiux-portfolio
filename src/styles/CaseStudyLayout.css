@@ -1,0 +1,261 @@
+/* ========================================
+   Case Study Layout — Refined Two-Column Design
+   ======================================== */
+
+.case-study-page {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+}
+
+/* ── Top Navigation Bar ── */
+.case-study-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+}
+
+.case-study-back-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.case-study-back-link:hover {
+    background: #252525;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.case-study-top-title {
+    color: #888888;
+    font-size: 0.85rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.case-study-top-meta {
+    color: #888888;
+    font-size: 0.85rem;
+}
+
+/* ── Main Layout Grid ── */
+.case-study-outer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 48px 100px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 80px;
+    align-items: start;
+}
+
+/* ── Hero Section ── */
+.case-study-hero {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.cs-published-on {
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: #888888;
+    margin-bottom: 24px;
+    display: block;
+}
+
+.cs-hero-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.cs-main-image-container {
+    width: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    margin-bottom: 80px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cs-main-image {
+    width: 100%;
+    display: block;
+}
+
+/* ── Metadata Grid (Role, Team, Timeline) ── */
+.cs-metadata-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin-bottom: 80px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 80px;
+}
+
+.cs-metadata-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.cs-meta-item h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.cs-meta-item p {
+    color: #888888;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.cs-overview-text h4 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.cs-overview-text p {
+    color: #888888;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* ── Content Sections ── */
+.case-study-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin-bottom: 100px;
+    align-items: start;
+}
+
+.cs-section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+.cs-section-content {
+    color: #888888;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.cs-section-content p {
+    margin-bottom: 24px;
+}
+
+.cs-section-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Sticky TOC ── */
+.case-study-toc {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 120px;
+    z-index: 10;
+}
+
+.case-study-toc-heading {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.case-study-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.case-study-toc-item {
+    font-size: 0.9rem;
+    color: #555555;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: block;
+}
+
+.case-study-toc-item:hover {
+    color: #888888;
+}
+
+.case-study-toc-item.active {
+    color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .case-study-outer-grid {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+    }
+
+    .case-study-toc {
+        display: none;
+    }
+
+    .cs-metadata-section,
+    .case-study-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .cs-hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .case-study-outer-grid {
+        padding: 90px 16px 40px;
+    }
+
+    .cs-hero-title {
+        font-size: 2rem;
+    }
+
+    .case-study-top-title {
+        display: none;
+    }
+}

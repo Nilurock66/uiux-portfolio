@@ -30,7 +30,7 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
     };
 
     const logoStyles = {
-        fontSize: '1.2rem',
+        fontSize: '1.4rem', // Increased from 1.2rem
         fontWeight: 700,
         letterSpacing: '-0.02em',
         color: 'var(--header-text)',
@@ -43,11 +43,11 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
     };
 
     const linkStyles = {
-        fontSize: '0.8rem',
+        fontSize: '0.9rem', // Increased from 0.8rem
         color: 'rgba(255, 255, 255, 0.6)',
         fontWeight: 600,
         textTransform: 'uppercase',
-        letterSpacing: '0.1em',
+        letterSpacing: '0.12em', // Slightly increased for readability
         transition: 'all 0.3s ease',
         cursor: 'pointer',
         textDecoration: 'none',

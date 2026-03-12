@@ -123,10 +123,10 @@ const Work = () => {
                 }
 
                 .work-header-text h2 {
-                    font-size: 1.5rem;
-                    font-weight: 600;
+                    font-size: 2.25rem; // Increased from 1.5rem
+                    font-weight: 700;
                     color: #ffffff;
-                    margin: 0 0 0.25rem 0;
+                    margin: 0 0 0.5rem 0;
                 }
 
                 .work-header-text p {

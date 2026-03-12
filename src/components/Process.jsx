@@ -84,7 +84,7 @@ const Process = () => {
             gap: '0.25rem',
         },
         title: {
-            fontSize: '1.5rem',
+            fontSize: '2.25rem', // Increased from 1.5rem
             fontWeight: 700,
             color: '#fff',
             margin: 0,

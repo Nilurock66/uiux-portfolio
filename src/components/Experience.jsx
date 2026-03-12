@@ -17,7 +17,7 @@ const Experience = () => {
             role: 'UIUX Designer',
             company: 'STAGE OTT',
             period: 'DEC 2022 - AUG 2023',
-            description: "There I worked on a regional dialect OTT platform and was mainly engaged in activities related to conversion rate optimisation, user feedback and making user friendly interfaces for users.",
+            description: "Spearheaded user experience initiatives for a regional dialect OTT platform. Led end-to-end UX research and design efforts focused on conversion rate optimization, successfully translating deep user feedback into highly intuitive, retention-driven interfaces.",
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -27,9 +27,9 @@ const Experience = () => {
         },
         {
             role: 'Associate UX Analyst',
-            company: 'Mudrex',
-            period: 'OCT 2021 - DEC 2022',
-            description: "I worked on various mobile and desktop application",
+            company: 'Netsolutions',
+            period: 'AUG 2021 - DEC 2022',
+            description: "Conducted comprehensive UX audits and heuristic evaluations across diverse mobile and desktop applications. Collaborated closely with cross-functional teams to identify usability friction points and deliver actionable design recommendations that elevated the overall user journey.",
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>

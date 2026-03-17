@@ -2,10 +2,12 @@ import React from 'react';
 
 const About = () => {
     const skills = [
-        { title: 'Product Design', icon: '🎨', desc: 'End-to-end product thinking from concept to shipping.' },
-        { title: 'UX Research', icon: '🔍', desc: 'User interviews, usability testing, and data analysis.' },
-        { title: 'Design Systems', icon: '📐', desc: 'Scalable component libraries and style guides.' },
-        { title: 'Prototyping', icon: '⚡', desc: 'High-fidelity interactive mockups using Framer/ProtoPie.' }
+        { title: 'Product Design', desc: 'End-to-end product thinking from concept to shipping.' },
+        { title: 'UX Research', desc: 'User interviews, usability testing, and data analysis.' },
+        { title: 'Design Systems', desc: 'Scalable component libraries and style guides.' },
+        { title: 'Prototyping', desc: 'High-fidelity interactive mockups using Framer/ProtoPie.' },
+        { title: 'Design Thinking', desc: 'Solving complex problems through empathy and iterative prototyping.' },
+        { title: 'Cross-functional Collaboration', desc: 'Bridging the gap between design, engineering, and product teams.' }
     ];
 
     const tools = ['Figma', 'Notion', 'Adobe CC', 'Webflow', 'Linear', 'Framer'];
@@ -85,7 +87,7 @@ const About = () => {
             paddingTop: '2rem',
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
         },
-        toolsTitle: {
+        subTitle: {
             fontSize: '0.85rem',
             color: '#717171',
             textTransform: 'uppercase',
@@ -120,10 +122,10 @@ const About = () => {
                         I'm a <span style={styles.highlight}>Senior UI/UX Designer</span> specializing in complex enterprise platforms, with experience designing governance, compliance, and analytics products such as Model Risk Management and AML systems. I focus on simplifying complex workflows into intuitive, scalable interfaces that improve efficiency and decision-making.
                     </p>
 
+                    <h3 style={styles.subTitle}>My specialisation</h3>
                     <div style={styles.skillsGrid}>
                         {skills.map((skill, index) => (
                             <div key={index} style={styles.skillCard} className="skill-card">
-                                <span style={styles.skillIcon}>{skill.icon}</span>
                                 <h3 style={styles.skillTitle}>{skill.title}</h3>
                                 <p style={styles.skillDesc}>{skill.desc}</p>
                             </div>
@@ -131,7 +133,7 @@ const About = () => {
                     </div>
 
                     <div style={styles.toolsSection}>
-                        <h3 style={styles.toolsTitle}>Tools I Use</h3>
+                        <h3 style={styles.subTitle}>Tools I Use</h3>
                         <div style={styles.toolsRow}>
                             {tools.map((tool, index) => (
                                 <div key={index} style={styles.toolTag} className="tool-tag">
@@ -154,6 +156,12 @@ const About = () => {
                     #about .reveal {
                         padding: 0 1.5rem !important;
                     }
+                }
+                @media (max-width: 768px) {
+                    #about h2 { font-size: 3rem !important; }
+                    .skill-card { padding: 1.5rem !important; }
+                    #about p { font-size: 1.1rem !important; margin-bottom: 2rem !important; }
+                    .skill-card p { font-size: 0.9rem !important; margin-bottom: 0 !important; }
                 }
                 .skill-card:hover {
                     transform: translateY(-8px);

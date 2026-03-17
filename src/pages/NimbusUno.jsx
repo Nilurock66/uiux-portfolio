@@ -28,15 +28,6 @@ const NimbusUno = () => {
                     <img 
                         src="/nimbus-udf-placeholder.png" 
                         alt="Nimbus UDF Manager Interface" 
-                        style={{ 
-                            width: '100%', 
-                            height: 'auto', 
-                            borderRadius: '16px', 
-                            border: '1px solid rgba(255, 255, 255, 0.15)',
-                            marginTop: '2rem',
-                            marginBottom: '1rem',
-                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.2)'
-                        }} 
                     />
                     <p>Model development and monitoring were fragmented across multiple tools, lacking a unified execution environment. Developers and validators struggled with manual checks, fragmented logs, and a lack of visibility into "who triggered what, when, and why."</p>
                 </>

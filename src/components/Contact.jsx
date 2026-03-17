@@ -43,7 +43,7 @@ const Contact = () => {
     };
 
     return (
-        <section id="contact" className="section">
+        <section id="contact" className="section" style={{ backgroundColor: '#0a0a0a' }}>
             <div className="container reveal">
                 <div style={styles.wrapper} className="contact-card">
                     <h2 style={styles.headline}>Let’s build something great</h2>
@@ -63,6 +63,15 @@ const Contact = () => {
                 .contact-card:hover {
                     border-color: rgba(255, 255, 255, 0.1);
                     border-top-color: rgba(255, 255, 255, 0.2);
+                }
+                @media (max-width: 768px) {
+                    .contact-card {
+                        padding: 4rem 1.5rem !important;
+                        border-radius: 24px !important;
+                    }
+                    .email-btn {
+                        padding: 1rem 2.5rem !important;
+                    }
                 }
             `}</style>
             </div>

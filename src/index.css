@@ -2,7 +2,7 @@
 
 :root {
   /* Premium Dark Theme (Default) */
-  --bg-color: #1a1a1a;
+  --bg-color: #0a0a0a;
   --bg-secondary: #111111;
   --text-main: #f0f0f0;
   --text-muted: #a0a0a0;
@@ -141,6 +141,15 @@ button:focus-visible {
   margin-bottom: 3rem;
   text-transform: uppercase;
   letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 4rem;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
 }
 
 /* Standardize transitions for theme switching */

@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import MRMVault from './pages/MRMVault.jsx';
 import NimbusUno from './pages/NimbusUno.jsx';
+import Pocketful from './pages/Pocketful.jsx';
 import './App.css';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/case-study/mrm-vault" element={<MRMVault />} />
                 <Route path="/case-study/nimbus-uno" element={<NimbusUno />} />
+                <Route path="/case-study/pocketful" element={<Pocketful />} />
             </Routes>
             <Footer />
         </Router>

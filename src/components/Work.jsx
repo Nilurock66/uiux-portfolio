@@ -8,7 +8,9 @@ const Work = () => {
             title: 'Improving Platform Navigation',
             company: 'NEWTON SCHOOL',
             year: '2023',
-            image: 'https://placehold.co/800x600/1e40af/ffffff?text=Platform+Navigation',
+            image: '/nimbus.svg',
+            imageBg: '#e8eef6',
+            imageObjectFit: 'contain',
             link: '/case-study/nimbus-uno'
         },
         {
@@ -16,23 +18,36 @@ const Work = () => {
             title: 'AI Tryouts - Interview Practice',
             company: 'NEWTON SCHOOL',
             year: '2023',
-            image: 'https://placehold.co/800x600/ea580c/ffffff?text=AI+Tryouts',
+            image: '/mrm-vault.svg',
+            imageBg: '#ea580c',
+            imageObjectFit: 'contain',
             link: '/case-study/mrm-vault'
         },
         {
-            id: 'toggle-dropdown',
-            title: 'Toggle Dropdown',
-            company: 'NEWTON SCHOOL',
+            id: 'stage-ott',
+            title: 'Conversion Rate Optimization',
+            company: 'STAGE OTT',
             year: '2023',
-            image: 'https://placehold.co/800x600/0ea5e9/ffffff?text=Toggle+Dropdown',
+            image: '/stage.svg',
+            imageBg: '#fee2e2',
+            imageObjectFit: 'contain',
             link: '#'
+        },
+        {
+            id: 'pocketful',
+            title: 'Mobile Stock Research App',
+            company: 'POCKETFUL',
+            year: '2024',
+            image: 'https://placehold.co/800x600/ffffff/111111?text=Pocketful',
+            imageObjectFit: 'cover',
+            link: '/case-study/pocketful'
         }
     ];
 
     return (
         <section id="work" className="work-section">
             <div className="work-outer-container reveal">
-                
+
                 <div className="work-header">
                     <div className="work-header-left">
                         <div className="icon-box">
@@ -60,7 +75,29 @@ const Work = () => {
                                 className={`work-card stagger-delay-${(index % 3) + 1}`}
                             >
                                 <div className="work-card-image-wrapper">
-                                    <img src={project.image} alt={project.title} className="work-card-img" />
+                                    {project.imageBg ? (
+                                        <div style={{
+                                            width: '100%',
+                                            height: '100%',
+                                            backgroundColor: project.imageBg,
+                                            borderRadius: '16px',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                        }}>
+                                            <img
+                                                src={project.image}
+                                                alt={project.title}
+                                                style={{ width: '50%', height: '50%', objectFit: 'contain' }}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            className="work-card-img"
+                                        />
+                                    )}
                                     <span className="work-year-tag">{project.year}</span>
                                 </div>
                                 <div className="work-card-content">
@@ -82,6 +119,7 @@ const Work = () => {
 
             <style>{`
                 .work-section {
+                    background-color: #0a0a0a;
                     padding: var(--section-padding) 0;
                     display: flex;
                     justify-content: center;
@@ -137,7 +175,7 @@ const Work = () => {
 
                 .work-grid {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                     gap: 2rem;
                 }
 

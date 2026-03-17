@@ -176,6 +176,18 @@ const Experience = () => {
                         max-width: 100% !important;
                     }
                 }
+                @media (max-width: 768px) {
+                    #experience h2 { font-size: 3rem !important; }
+                    .experience-item > div:first-child { 
+                        flex-direction: column !important; 
+                        gap: 1rem !important; 
+                    }
+                    .experience-item > div:first-child > div:last-child {
+                        flex-direction: column !important;
+                        align-items: flex-start !important;
+                        gap: 0.5rem !important;
+                    }
+                }
                 .experience-item:last-child {
                     border-bottom: none !important;
                 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 const Navbar = ({ isDarkMode, toggleTheme }) => {
     const [scrolled, setScrolled] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -11,6 +12,15 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    // Prevent body scroll when mobile menu is open
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = 'unset';
+        }
+    }, [isOpen]);
 
     const navStyles = {
         position: 'fixed',
@@ -118,6 +128,41 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
                         </svg>
                     )}
                 </button>
+
+                <button 
+                    className="mobile-menu-toggle"
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-label="Toggle Menu"
+                >
+                    {isOpen ? (
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    ) : (
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    )}
+                </button>
+            </div>
+
+            {/* Mobile Menu Overlay */}
+            <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
+                <div className="mobile-nav-links">
+                    {navLinks.map((link) => (
+                        <a 
+                            key={link.name} 
+                            href={link.href} 
+                            className="mobile-nav-item"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            {link.name}
+                        </a>
+                    ))}
+                </div>
             </div>
 
             <style>{`
@@ -128,9 +173,66 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
                 .theme-toggle-btn:hover {
                     background-color: var(--glass-bg);
                 }
+                .mobile-menu-toggle {
+                    display: none;
+                    background: none;
+                    border: none;
+                    color: var(--header-text);
+                    cursor: pointer;
+                    padding: 8px;
+                    margin-left: 1rem;
+                    z-index: 1001;
+                }
+                .mobile-menu {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100vh;
+                    background-color: rgba(10, 10, 10, 0.98);
+                    backdrop-filter: blur(20px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+                    z-index: 999;
+                }
+                .mobile-menu.open {
+                    opacity: 1;
+                    pointer-events: auto;
+                }
+                .mobile-nav-links {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 2rem;
+                }
+                .mobile-nav-item {
+                    font-size: 2rem;
+                    color: rgba(255, 255, 255, 0.7);
+                    text-decoration: none;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    transition: all 0.3s ease;
+                }
+                .mobile-nav-item:hover {
+                    color: #fff;
+                    transform: translateY(-2px);
+                }
                 @media (max-width: 900px) {
                     .nav-links-container {
                         display: none !important;
+                    }
+                    .mobile-menu-toggle {
+                        display: flex;
+                    }
+                }
+                @media (max-width: 480px) {
+                    .navbar-full {
+                        padding: 0 16px !important;
                     }
                 }
             `}</style>

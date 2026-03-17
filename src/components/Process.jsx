@@ -48,7 +48,7 @@ const Process = () => {
         section: {
             display: 'flex',
             justifyContent: 'center',
-            backgroundColor: '#1a1a1a',
+            backgroundColor: '#0a0a0a',
         },
         container: {
             maxWidth: '1400px',
@@ -170,6 +170,22 @@ const Process = () => {
                 @media (min-width: 992px) {
                     #process .grid-container {
                         grid-template-columns: repeat(2, 1fr) !important;
+                    }
+                }
+                @media (max-width: 768px) {
+                    #process > div {
+                        padding: 2.5rem 1.5rem !important;
+                        border-radius: 20px !important;
+                    }
+                    #process h2 { font-size: 1.75rem !important; }
+                    .process-card {
+                        flex-direction: column !important;
+                        gap: 1rem !important;
+                        padding: 1.5rem !important;
+                    }
+                    .number-label {
+                        font-size: 3rem !important;
+                        margin-bottom: -1rem !important;
                     }
                 }
                 .process-card:hover {

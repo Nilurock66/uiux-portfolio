@@ -10,7 +10,9 @@ const MoreProjects = ({ currentProject }) => {
             title: 'Improving Platform Navigation',
             company: 'NEWTON SCHOOL',
             year: '2023',
-            image: 'https://placehold.co/800x600/1e40af/ffffff?text=Platform+Navigation',
+            image: '/nimbus.svg',
+            imageBg: '#e8eef6',
+            imageObjectFit: 'contain',
             link: '/case-study/nimbus-uno'
         },
         {
@@ -18,16 +20,29 @@ const MoreProjects = ({ currentProject }) => {
             title: 'AI Tryouts - Interview Practice',
             company: 'NEWTON SCHOOL',
             year: '2023',
-            image: 'https://placehold.co/800x600/ea580c/ffffff?text=AI+Tryouts',
+            image: '/mrm-vault.svg',
+            imageBg: '#ea580c',
+            imageObjectFit: 'contain',
             link: '/case-study/mrm-vault'
         },
         {
-            id: 'toggle-dropdown',
-            title: 'Toggle Dropdown',
-            company: 'NEWTON SCHOOL',
+            id: 'stage-ott',
+            title: 'Conversion Rate Optimization',
+            company: 'STAGE OTT',
             year: '2023',
-            image: 'https://placehold.co/800x600/0ea5e9/ffffff?text=Toggle+Dropdown',
+            image: '/stage.svg',
+            imageBg: '#fee2e2',
+            imageObjectFit: 'contain',
             link: '#'
+        },
+        {
+            id: 'pocketful',
+            title: 'Mobile Stock Research App',
+            company: 'POCKETFUL',
+            year: '2024',
+            image: 'https://placehold.co/800x600/ffffff/111111?text=Pocketful',
+            imageObjectFit: 'cover',
+            link: '/case-study/pocketful'
         }
     ];
 
@@ -43,7 +58,7 @@ const MoreProjects = ({ currentProject }) => {
                 const isAtEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
                 const isAtStart = el.scrollLeft <= 0;
                 if ((e.deltaY > 0 && isAtEnd) || (e.deltaY < 0 && isAtStart)) return;
-                
+
                 e.preventDefault();
                 el.scrollLeft += e.deltaY * 1.5;
             };

@@ -25,7 +25,7 @@ const Testimonials = () => {
         section: {
             display: 'flex',
             justifyContent: 'center',
-            backgroundColor: '#1a1a1a',
+            backgroundColor: '#0a0a0a',
         },
         container: {
             maxWidth: '1400px',
@@ -74,7 +74,7 @@ const Testimonials = () => {
         },
         grid: {
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '2rem',
         },
         card: {

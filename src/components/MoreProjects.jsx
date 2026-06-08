@@ -21,7 +21,7 @@ const MoreProjects = ({ currentProject }) => {
             company: 'NEWTON SCHOOL',
             year: '2023',
             image: '/mrm-vault.svg',
-            imageBg: '#ea580c',
+            imageBg: '#6366f1',
             imageObjectFit: 'contain',
             link: '/case-study/mrm-vault'
         },
@@ -105,22 +105,24 @@ const MoreProjects = ({ currentProject }) => {
             <style>{`
                 .more-projects-section {
                     padding: 80px 0;
-                    border-top: 1px solid rgba(255, 255, 255, 0.05);
+                    border-top: 1px solid var(--glass-border);
                     overflow: hidden;
                 }
 
                 .more-projects-title {
-                    font-size: 2rem;
+                    font-family: var(--font-heading);
+                    font-size: 2.2rem;
                     margin-bottom: 3rem;
-                    color: #ffffff;
+                    color: var(--header-text);
                     text-align: center;
-                    font-weight: 600;
+                    font-weight: 700;
+                    letter-spacing: -0.02em;
                 }
 
                 .more-projects-scroll-container {
                     display: flex;
                     gap: 2rem;
-                    overflowX: auto;
+                    overflow-x: auto;
                     padding: 0 5%;
                     scrollbar-width: none;
                     -ms-overflow-style: none;
@@ -132,29 +134,31 @@ const MoreProjects = ({ currentProject }) => {
                 }
 
                 .more-work-card {
-                    background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 40%), #151515;
-                    border: 1px solid rgba(255, 255, 255, 0.05);
-                    border-top-color: rgba(255, 255, 255, 0.1);
-                    border-radius: 24px;
+                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+                    border: 1px solid var(--glass-border);
+                    border-top: 1px solid var(--glass-border-hover);
+                    border-radius: var(--radius-xl);
                     padding: 0;
                     display: flex;
                     flex-direction: column;
                     text-decoration: none;
-                    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+                    transition: all 0.5s var(--transition-fluid);
                     overflow: hidden;
                     cursor: pointer;
                     min-width: 440px;
                     max-width: 440px;
                     flex-shrink: 0;
-                    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+                }
+
+                body.light-theme .more-work-card {
+                    background: var(--card-bg);
                 }
 
                 .more-work-card:hover {
-                    transform: translateY(-8px) scale(1.02);
-                    border-color: rgba(255, 255, 255, 0.1);
-                    border-top-color: rgba(255, 255, 255, 0.25);
-                    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
-                    background: linear-gradient(165deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%), #181818;
+                    transform: translateY(-6px);
+                    border-color: rgba(99, 102, 241, 0.15);
+                    border-top-color: rgba(99, 102, 241, 0.3);
+                    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
                 }
 
                 .more-work-card-image-wrapper {
@@ -168,16 +172,17 @@ const MoreProjects = ({ currentProject }) => {
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
-                    border-radius: 16px;
+                    border-radius: calc(var(--radius-xl) - 8px);
                 }
 
                 .more-work-year-tag {
                     position: absolute;
                     top: 1.5rem;
                     right: 1.5rem;
-                    background: rgba(0, 0, 0, 0.4);
-                    backdrop-filter: blur(8px);
-                    color: rgba(255, 255, 255, 0.9);
+                    background: rgba(10, 10, 10, 0.6);
+                    backdrop-filter: blur(12px);
+                    color: rgba(255, 255, 255, 0.95);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
                     padding: 0.25rem 0.75rem;
                     border-radius: 8px;
                     font-size: 0.75rem;
@@ -199,27 +204,29 @@ const MoreProjects = ({ currentProject }) => {
                 }
 
                 .more-work-company {
+                    font-family: var(--font-main);
                     font-size: 0.75rem;
-                    font-weight: 600;
-                    color: #888;
-                    letter-spacing: 1px;
+                    font-weight: 700;
+                    color: var(--text-muted);
+                    letter-spacing: 0.1em;
                     text-transform: uppercase;
                 }
 
                 .more-work-card-arrow {
-                    color: #888;
-                    transition: color 0.2s ease, transform 0.2s ease;
+                    color: var(--text-muted);
+                    transition: all 0.3s var(--transition-fluid);
                 }
 
                 .more-work-card:hover .more-work-card-arrow {
-                    color: #fff;
-                    transform: translateX(2px);
+                    color: var(--accent-color);
+                    transform: translateX(4px);
                 }
 
                 .more-work-card-title {
-                    font-size: 1.25rem;
+                    font-family: var(--font-heading);
+                    font-size: 1.35rem;
                     font-weight: 600;
-                    color: #ffffff;
+                    color: var(--header-text);
                     margin: 0;
                     line-height: 1.4;
                 }

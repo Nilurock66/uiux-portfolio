@@ -1,119 +1,125 @@
-import React from 'react';
-import MoreProjects from '../components/MoreProjects';
-import useScrollReveal from '../hooks/useScrollReveal';
 import CaseStudyLayout from '../components/CaseStudyLayout';
+import CsPoints from '../components/CsPoints';
 
-const NimbusUno = () => {
-    useScrollReveal();
+const meta = [
+    { label: 'Role', value: 'Lead designer' },
+    { label: 'Worked with', value: 'Product managers & engineers' },
+    { label: 'Company', value: 'Solytics Partners' },
+    { label: 'Platform', value: 'Enterprise web' },
+];
 
-    const metadata = {
-        role: 'Lead Designer-Feature, Scoping, Research, Interaction Design, Prototyping, UI Design',
-        team: 'Vishwa - Design, Parv - PM, Aman - Frontend Engineer, Swapnil Negi - Backend Engineer',
-        timeline: 'August 2023 - October 2023'
-    };
-
-    const overview = `
-        <p>Newton School is an Indian ed-tech startup that focuses on building a futuristic online university. Their goal is to offer a highly immersive and interactive learning path to millions of students, enabling them to tap into new-age tech opportunities. They achieve this by offering paid tech courses and providing free products for coding and interview practice for public use.</p>
-        <p>In my role, I initiated and led a comprehensive redesign of the entire product's navigation, addressing a crucial element that was causing user friction at various stages.</p>
-        <p>After the launch of the new navigation across the product, there was a cumulative increase of 21% in discoverability and a 50% increase in footfall on public products. Also a staggering 30% decrease in drop-offs for the courses.</p>
-    `;
-
-    const sections = [
-        {
-            id: 'problem',
-            title: 'Problem',
-            content: (
-                <>
-                    <p>Concerns arose within the product teams as retrofitting new features into the existing information architecture became challenging with the growing complexities of features over time. The team shared a consensus that a different product structure, both in terms of IA and UI, was needed.</p>
-                    <img 
-                        src="/nimbus-udf-placeholder.png" 
-                        alt="Nimbus UDF Manager Interface" 
+const sections = [
+    {
+        id: 'overview',
+        title: 'Overview',
+        content: (
+            <p>
+                Nimbus Uno is Solytics’ advanced analytics and model risk management platform. It
+                supports the whole technical side of a model’s life (development, validation,
+                monitoring and automated governance workflows) for data scientists and the
+                validators who check their work.
+            </p>
+        ),
+    },
+    {
+        id: 'problem',
+        title: 'Problem',
+        content: (
+            <>
+                <p>
+                    Model development and monitoring were spread across many tools, with no single
+                    place to run and track work. Developers and validators relied on manual checks
+                    and scattered logs, and had little visibility into who triggered what, when and
+                    why.
+                </p>
+                <p>
+                    For data scientists that meant constant jumping between tools, with metrics
+                    split across notebooks and scripts and debugging that took far longer than it
+                    should.
+                </p>
+            </>
+        ),
+    },
+    {
+        id: 'research',
+        title: 'Research',
+        content: (
+            <p>
+                I benchmarked Nimbus Uno against platforms our users already knew, including
+                Databricks and AWS SageMaker, to learn how they structure complex workspaces and
+                navigation, then worked with product managers and engineers to map those patterns
+                onto our own workflows and constraints.
+            </p>
+        ),
+    },
+    {
+        id: 'approach',
+        title: 'Approach & key decisions',
+        content: (
+            <>
+                <CsPoints
+                    items={[
+                        { title: 'One workspace, organised by job', text: 'Inventory, projects, data, documentation, tasks, UDFs and pipelines sit in one navigation, grouped by what the user is trying to do.' },
+                        { title: 'Every object carries its history', text: 'A UDF’s page holds its details, version history, jobs, arguments and code, so anyone can see what changed and what ran.' },
+                        { title: 'Review is part of the flow', text: 'Status sits next to the name, and job queue and review requests live on the same page instead of in a separate tool.' },
+                    ]}
+                />
+                <figure>
+                    <img
+                        src="/nimbus-udf-placeholder.png"
+                        alt="Nimbus Uno UDF manager showing details, version history, jobs, arguments and code tabs"
+                        loading="lazy"
                     />
-                    <p>Model development and monitoring were fragmented across multiple tools, lacking a unified execution environment. Developers and validators struggled with manual checks, fragmented logs, and a lack of visibility into "who triggered what, when, and why."</p>
-                </>
-            ),
-        },
-        {
-            id: 'users-suffering',
-            title: 'Users Suffering',
-            content: (
-                <>
-                    <p>Data Scientists were losing precious time jumpimg between fragmented tools. Metrics were scattered across notebooks and scripts, making debugging a nightmare.</p>
-                </>
-            ),
-        },
-        {
-            id: 'products-suffering',
-            title: 'Products Suffering',
-            content: (
-                <>
-                    <p>The product was becoming a "feature-heavy" monster. Retrofitting new features was breaking existing flows, and the technical debt was mounting.</p>
-                </>
-            ),
-        },
-        {
-            id: 'finding-partners',
-            title: 'Finding Partners',
-            content: (
-                <>
-                    <p>We collaborated closely with the technical engineering teams and product managers to understand the feasibility of the proposed navigation changes.</p>
-                </>
-            ),
-        },
-        {
-            id: 'business-goals',
-            title: 'Business Goals',
-            content: (
-                <>
-                    <p>The primary goal was to increase discoverability of new products and decrease drop-offs in the learning dashboard.</p>
-                </>
-            ),
-        },
-        {
-            id: 'research',
-            title: 'Research',
-            content: (
-                <>
-                    <p>Benchmarked against industry leaders like Databricks and AWS Sagemaker to see how they handle complex dashboard navigation.</p>
-                </>
-            ),
-        },
-        {
-            id: 'impact',
-            title: 'Impact',
-            content: (
-                <>
-                    <p>21% increase in discoverability, 50% increase in footfall on public products, and a 30% decrease in drop-offs for the courses.</p>
-                </>
-            ),
-        },
-        {
-            id: 'learnings',
-            title: 'Learnings',
-            content: (
-                <>
-                    <p>Simplifying complex workflows requires deep collaboration between engineering and design from day zero.</p>
-                </>
-            ),
-        }
-    ];
+                    <figcaption>UDF manager: details, history, jobs and review in one place.</figcaption>
+                </figure>
+            </>
+        ),
+    },
+    {
+        id: 'delivery',
+        title: 'Delivery & collaboration',
+        content: (
+            <p>
+                I worked closely with product managers and engineers throughout: site maps, process
+                flows and IA diagrams to agree the structure, interaction specs with every handoff,
+                and design reviews of implemented features so the shipped product matched the
+                intent. Screens are built on the design system I maintain across Solytics’
+                products.
+            </p>
+        ),
+    },
+    {
+        id: 'outcome',
+        title: 'Outcome',
+        content: (
+            <p>
+                Nimbus Uno brings development, validation, monitoring and governance into one
+                platform, with traceability built into each object rather than left to logs and
+                spreadsheets.
+            </p>
+        ),
+    },
+    {
+        id: 'learnings',
+        title: 'Learnings',
+        content: (
+            <p>
+                Simplifying a complex technical workflow takes design and engineering working
+                together from day zero. The constraints of the execution environment shaped the
+                best design decisions as much as user research did.
+            </p>
+        ),
+    },
+];
 
-    return (
-        <>
-            <CaseStudyLayout
-                heroTitle="Improving Platform Navigation"
-                publishDate="22 OCTOBER 2023"
-                heroImage="https://placehold.co/1200x600/1e40af/ffffff?text=Improving+Platform+Navigation"
-                metadata={metadata}
-                overview={overview}
-                sections={sections}
-                backLink="/"
-                projectTitle="Improving Platform Navigation"
-                readTime="7 min read"
-            />
-            <MoreProjects currentProject="nimbus-uno" />
-        </>
-    );
-};
+const NimbusUno = () => (
+    <CaseStudyLayout
+        projectId="nimbus-uno"
+        lede="An analytics and model risk management platform that gives data scientists and validators one workspace for model development, validation, monitoring and governance."
+        meta={meta}
+        sections={sections}
+        heroMedia={{ type: 'logo', src: '/nimbus.svg', bg: '#16325f', alt: 'Nimbus Uno logo' }}
+    />
+);
 
 export default NimbusUno;

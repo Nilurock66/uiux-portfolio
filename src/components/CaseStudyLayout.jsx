@@ -1,157 +1,103 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { projects, nextCaseStudy } from '../data/projects';
+import Chips from './Chips';
+import ProjectMedia from './ProjectMedia';
 import '../styles/CaseStudyLayout.css';
 
-const CaseStudyLayout = ({ 
-    heroTitle = '', 
-    publishDate = '',
-    heroImage = '',
-    metadata = { role: '', team: '', timeline: '' },
-    overview = '',
-    sections = [], 
-    backLink = '/', 
-    projectTitle = '', 
-    readTime = '' 
-}) => {
-    const [activeSection, setActiveSection] = useState('');
-    const sectionRefs = useRef({});
-
-    const setSectionRef = useCallback((id, el) => {
-        if (el) {
-            sectionRefs.current[id] = el;
-        }
-    }, []);
+/**
+ * Shared case study page.
+ * - projectId: id from data/projects.js (title, tags, hero media, next link)
+ * - lede: one-paragraph summary under the title
+ * - meta: [{ label, value }] shown as the stat list
+ * - sections: [{ id, title, content }] rendered in order, listed in the sticky contents
+ */
+const CaseStudyLayout = ({ projectId, lede, meta = [], sections = [], heroMedia }) => {
+    const project = projects.find((p) => p.id === projectId);
+    const next = nextCaseStudy(projectId);
+    const [active, setActive] = useState(sections[0]?.id);
 
     useEffect(() => {
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -60% 0px',
-            threshold: 0,
-        };
-
-        const observerCallback = (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
-        };
-
-        const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-        Object.values(sectionRefs.current).forEach((ref) => {
-            if (ref) observer.observe(ref);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            },
+            { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+        );
+        sections.forEach((s) => {
+            const el = document.getElementById(s.id);
+            if (el) observer.observe(el);
         });
-
         return () => observer.disconnect();
     }, [sections]);
 
-    const handleTocClick = (e, sectionId) => {
+    const goTo = (e, id) => {
         e.preventDefault();
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const navHeight = 80;
-            const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({
-                top: elementPosition - navHeight - 24,
-                behavior: 'smooth',
-            });
-        }
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        setActive(id);
     };
 
     return (
-        <div className="case-study-page">
-            {/* Top Bar */}
-            <div className="case-study-top-bar">
-                <Link to={backLink} className="case-study-back-link">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    Back
-                </Link>
-                {projectTitle && <span className="case-study-top-title">{projectTitle}</span>}
-                {readTime && <span className="case-study-top-meta">{readTime}</span>}
-            </div>
+        <article className="cs">
+            <header className="wrap cs-hero">
+                <Link to="/#work" className="cs-back">← All work</Link>
+                <Chips kind={project.kind} tags={project.tags} />
+                <h1 className="cs-title">{project.title}</h1>
+                {lede && <p className="cs-lede">{lede}</p>}
+                {meta.length > 0 && (
+                    <dl className="stat-list cs-meta">
+                        {meta.map((m) => (
+                            <div key={m.label}>
+                                <dt>{m.label}</dt>
+                                <dd>{m.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
+                <div className="cs-hero-media">
+                    <ProjectMedia media={heroMedia ?? project.media} ratio="16x10" />
+                </div>
+            </header>
 
-            <main className="case-study-outer-grid">
-                <div className="case-study-content-container">
-                    {/* Hero Section */}
-                    <header className="case-study-hero">
-                        <span className="cs-published-on">PUBLISHED ON — {publishDate}</span>
-                        <h1 className="cs-hero-title">{heroTitle}</h1>
-                        {heroImage && (
-                            <div className="cs-main-image-container">
-                                <img src={heroImage} alt={heroTitle} className="cs-main-image" />
-                            </div>
-                        )}
-                    </header>
+            <div className="wrap cs-body">
+                <aside className="cs-toc" aria-label="Contents">
+                    <div className="eyebrow">Contents</div>
+                    <ol>
+                        {sections.map((s) => (
+                            <li key={s.id}>
+                                <a
+                                    href={`#${s.id}`}
+                                    className={active === s.id ? 'is-active' : undefined}
+                                    onClick={(e) => goTo(e, s.id)}
+                                >
+                                    {s.title}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </aside>
 
-                    {/* Metadata & Overview */}
-                    <div className="cs-metadata-section" id="overview">
-                        <div className="cs-metadata-col-left">
-                            <div className="cs-meta-item">
-                                <h4>MY ROLE</h4>
-                                <p>{metadata.role}</p>
-                            </div>
-                            <div className="cs-meta-item">
-                                <h4>TEAM</h4>
-                                <p>{metadata.team}</p>
-                            </div>
-                            <div className="cs-meta-item">
-                                <h4>TIMELINE</h4>
-                                <p>{metadata.timeline}</p>
-                            </div>
-                        </div>
-                        <div className="cs-overview-text">
-                            <h4>OVERVIEW</h4>
-                            <div dangerouslySetInnerHTML={{ __html: overview }} />
-                        </div>
-                    </div>
-
-                    {/* Content Sections */}
-                    {sections.map((section) => (
-                        <section
-                            key={section.id}
-                            id={section.id}
-                            className="case-study-section reveal"
-                            ref={(el) => setSectionRef(section.id, el)}
-                        >
-                            <h2 className="cs-section-title">{section.title}</h2>
-                            <div className="cs-section-content">
-                                {section.content}
-                            </div>
+                <div className="cs-content">
+                    {sections.map((s) => (
+                        <section key={s.id} id={s.id} className="cs-section">
+                            <h2 className="cs-section-title">{s.title}</h2>
+                            <div className="cs-prose">{s.content}</div>
                         </section>
                     ))}
                 </div>
+            </div>
 
-                {/* Sticky TOC Sidebar */}
-                <aside className="case-study-toc">
-                    <h4 className="case-study-toc-heading">CONTENTS</h4>
-                    <nav>
-                        <ul className="case-study-toc-list">
-                            <li>
-                                <a 
-                                    href="#overview" 
-                                    className={`case-study-toc-item ${activeSection === 'overview' ? 'active' : ''}`}
-                                    onClick={(e) => handleTocClick(e, 'overview')}
-                                >
-                                    Overview
-                                </a>
-                            </li>
-                            {sections.map((section) => (
-                                <li key={section.id}>
-                                    <a
-                                        href={`#${section.id}`}
-                                        className={`case-study-toc-item ${activeSection === section.id ? 'active' : ''}`}
-                                        onClick={(e) => handleTocClick(e, section.id)}
-                                    >
-                                        {section.title}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-                </aside>
-            </main>
-        </div>
+            {next && next.id !== projectId && (
+                <nav className="wrap cs-next" aria-label="Next case study">
+                    <div className="eyebrow">Next case study</div>
+                    <Link to={next.link} className="cs-next-link">
+                        {next.title} →
+                    </Link>
+                </nav>
+            )}
+        </article>
     );
 };
 

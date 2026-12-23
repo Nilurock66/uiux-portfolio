@@ -11,8 +11,10 @@ import '../styles/CaseStudyLayout.css';
  * - lede: one-paragraph summary under the title
  * - meta: [{ label, value }] shown as the stat list
  * - sections: [{ id, title, content }] rendered in order, listed in the sticky contents
+ * - hero: optional node shown instead of the project's hero image
+ * - className: optional extra class on the page, for page-specific styles
  */
-const CaseStudyLayout = ({ projectId, lede, meta = [], sections = [], heroMedia }) => {
+const CaseStudyLayout = ({ projectId, lede, meta = [], sections = [], heroMedia, hero, className }) => {
     const project = projects.find((p) => p.id === projectId);
     const next = nextCaseStudy(projectId);
     const [active, setActive] = useState(sections[0]?.id);
@@ -40,7 +42,7 @@ const CaseStudyLayout = ({ projectId, lede, meta = [], sections = [], heroMedia 
     };
 
     return (
-        <article className="cs">
+        <article className={className ? `cs ${className}` : 'cs'}>
             <header className="wrap cs-hero">
                 <Link to="/#work" className="cs-back">← All work</Link>
                 <Chips kind={project.kind} tags={project.tags} />
@@ -57,7 +59,7 @@ const CaseStudyLayout = ({ projectId, lede, meta = [], sections = [], heroMedia 
                     </dl>
                 )}
                 <div className="cs-hero-media">
-                    <ProjectMedia media={heroMedia ?? project.media} ratio="16x10" />
+                    {hero ?? <ProjectMedia media={heroMedia ?? project.media} ratio="16x10" />}
                 </div>
             </header>
 

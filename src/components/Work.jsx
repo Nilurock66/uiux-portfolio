@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { b2bProjects, b2cProjects } from '../data/projects';
+import { Fragment } from 'react';
+import { b2bProjects, b2cProjects, childProjects, conceptProjects } from '../data/projects';
 import ProjectMedia from './ProjectMedia';
 import Chips from './Chips';
 
@@ -23,6 +24,29 @@ const B2BArticle = ({ project }) => (
             )}
         </div>
     </article>
+);
+
+// Feature deep dives listed under their parent project
+const FeatureGrid = ({ parent, items }) => (
+    <div className="features">
+        <div className="section-row section-row--soft">
+            <h3 className="section-row-title">{parent.shortTitle}: feature deep dives</h3>
+            <span className="section-row-note">{items.length} case studies</span>
+        </div>
+        <ol className="feature-grid">
+            {items.map((p, i) => (
+                <li key={p.id}>
+                    <Link to={p.link} className="feature-card">
+                        <span className="feature-index">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="feature-name">{p.shortTitle}</span>
+                        <span className="feature-title">{p.title}</span>
+                        <span className="feature-summary">{p.summary}</span>
+                        <span className="feature-more">Read →</span>
+                    </Link>
+                </li>
+            ))}
+        </ol>
+    </div>
 );
 
 const ConsumerCard = ({ project, wide }) => {
@@ -50,9 +74,15 @@ const Work = () => (
         </div>
 
         <div className="work-list">
-            {b2bProjects.map((p) => (
-                <B2BArticle key={p.id} project={p} />
-            ))}
+            {b2bProjects.map((p) => {
+                const children = childProjects(p.id);
+                return (
+                    <Fragment key={p.id}>
+                        <B2BArticle project={p} />
+                        {children.length > 0 && <FeatureGrid parent={p} items={children} />}
+                    </Fragment>
+                );
+            })}
         </div>
 
         {b2cProjects.length > 0 && (
@@ -64,6 +94,20 @@ const Work = () => (
                 <div className="consumer-grid">
                     {b2cProjects.map((p) => (
                         <ConsumerCard key={p.id} project={p} wide={b2cProjects.length === 1} />
+                    ))}
+                </div>
+            </div>
+        )}
+
+        {conceptProjects.length > 0 && (
+            <div className="concept">
+                <div className="section-row section-row--soft">
+                    <h3 className="section-row-title">Concept deep dive</h3>
+                    <span className="section-row-note">Specification-based UX strategy, fictional data</span>
+                </div>
+                <div className="work-list">
+                    {conceptProjects.map((p) => (
+                        <B2BArticle key={p.id} project={p} />
                     ))}
                 </div>
             </div>

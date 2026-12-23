@@ -8,6 +8,8 @@ import Home from './pages/Home.jsx';
 import MRMVault from './pages/MRMVault.jsx';
 import NimbusUno from './pages/NimbusUno.jsx';
 import StageOTT from './pages/StageOTT.jsx';
+import FeatureCaseStudy from './pages/FeatureCaseStudy.jsx';
+import GovernanceCaseStudy from './pages/GovernanceCaseStudy.jsx';
 
 const darkQuery = '(prefers-color-scheme: dark)';
 
@@ -54,6 +56,8 @@ function App() {
                             <Route path="/case-study/mrm-vault" element={<MRMVault />} />
                             <Route path="/case-study/nimbus-uno" element={<NimbusUno />} />
                             <Route path="/case-study/stage-ott" element={<StageOTT />} />
+                            <Route path="/case-study/mrm-governance-concept" element={<GovernanceCaseStudy />} />
+                            <Route path="/case-study/:id" element={<FeatureCaseStudy />} />
                             <Route path="*" element={<Home />} />
                         </Routes>
                     </main>

@@ -1,5 +1,20 @@
 // Single source for project cards and "next case study" links.
 // facts: three short, true statements shown under each card. No invented numbers.
+// parent: set on feature deep dives; they show as cards under the parent project, not as articles.
+import { vaultFeatures } from './vaultFeatures';
+
+const featureProjects = vaultFeatures.map((f) => ({
+    id: f.id,
+    kind: 'b2b',
+    parent: 'mrm-vault',
+    title: f.title,
+    shortTitle: f.shortTitle,
+    tags: ['MRM Vault', f.shortTitle],
+    summary: f.summary,
+    media: { type: 'placeholder', label: 'screens to come' },
+    link: `/case-study/${f.id}`,
+}));
+
 export const projects = [
     {
         id: 'mrm-vault',
@@ -17,6 +32,7 @@ export const projects = [
         media: { type: 'logo', src: '/mrm-vault.svg', bg: '#4f46e5', alt: 'MRM Vault logo' },
         link: '/case-study/mrm-vault',
     },
+    ...featureProjects,
     {
         id: 'nimbus-uno',
         kind: 'b2b',
@@ -60,9 +76,28 @@ export const projects = [
         media: { type: 'logo', src: '/stage.svg', bg: '#191818', alt: 'STAGE logo' },
         link: '/case-study/stage-ott',
     },
+    {
+        id: 'mrm-governance-concept',
+        kind: 'b2b',
+        group: 'concept',
+        title: 'Making complex model governance actionable',
+        shortTitle: 'Governance workspace concept',
+        tags: ['Concept study', 'Information architecture'],
+        summary:
+            'A specification-based UX strategy for MRM Vault: mapping the current structure, ranking the problems worth solving first, and designing a target IA, a model’s journey from owner to approver, and how configuration changes stay safe.',
+        facts: [
+            { value: '15 problems', label: 'framed and ranked P0–P2' },
+            { value: '1 journey', label: 'owner → validator → approver' },
+            { value: 'Targets', label: 'validation plan, not results' },
+        ],
+        media: { type: 'concept', alt: 'Concept: transition readiness, 3 of 4 requirements met' },
+        link: '/case-study/mrm-governance-concept',
+    },
 ];
 
-export const b2bProjects = projects.filter((p) => p.kind === 'b2b');
+export const b2bProjects = projects.filter((p) => p.kind === 'b2b' && !p.parent && !p.group);
+export const conceptProjects = projects.filter((p) => p.group === 'concept');
+export const childProjects = (id) => projects.filter((p) => p.parent === id);
 export const b2cProjects = projects.filter((p) => p.kind === 'b2c');
 
 const caseStudies = projects.filter((p) => p.link);
